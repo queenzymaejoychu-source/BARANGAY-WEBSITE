@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Incident Report - Barangay</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .report-container {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .incident-box {
+      background-color: #f9fbfd;
+      border-left: 6px solid #e74c3c;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .incident-box h3 {
+      margin-top: 0;
+      color: #c0392b;
+      font-size: 20px;
+    }
+
+    .incident-details {
+      margin: 10px 0;
+      color: #34495e;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .incident-details strong {
+      color: #2d3436;
+      display: inline-block;
+      width: 150px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: #f39c12;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      color: #7f8c8d;
+    }
+
+    /* Back Button Styles */
+    .back-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #2980b9;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #1f6393;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-container">
+    <h2>📄 Barangay Incident Report</h2>
+
+    <div class="incident-box">
+      <h3>🔥 Insidente: Sunog sa Purok 3</h3>
+      <div class="incident-details">
+        <p><strong>Petsa:</strong> Hulyo 20, 2025</p>
+        <p><strong>Oras:</strong> 3:15 AM</p>
+        <p><strong>Lokasyon:</strong> Sitio Kalinisan, Purok 3</p>
+        <p><strong>Involved:</strong> 2 households, 1 senior citizen injured</p>
+        <p><strong>Sanhi:</strong> Nagsimula sa tumagas na LPG</p>
+        <p><strong>Responders:</strong> Barangay Tanod, Fire Volunteers, BFP</p>
+        <p><strong>Status:</strong> <span class="status-tag">Under Investigation</span></p>
+      </div>
+    </div>
+
+    <div class="incident-box">
+      <h3>👊 Insidente: Away sa Basketball Court</h3>
+      <div class="incident-details">
+        <p><strong>Petsa:</strong> Hulyo 19, 2025</p>
+        <p><strong>Oras:</strong> 8:30 PM</p>
+        <p><strong>Lokasyon:</strong> Barangay Covered Court</p>
+        <p><strong>Involved:</strong> 3 kabataan</p>
+        <p><strong>Sanhi:</strong> Hindi pagkakaintindihan sa laro</p>
+        <p><strong>Responders:</strong> Barangay Peace Officer</p>
+        <p><strong>Status:</strong> <span class="status-tag" style="background-color: #27ae60;">Resolved</span></p>
+      </div>
+    </div>
+
+    <div class="footer">
+      🕊️ Para sa karagdagang ulat, makipag-ugnayan sa opisina ng Barangay.
+    </div>
+
+    <div class="back-container">
+      <a href="reports.html" class="back-btn">🔙 Bumalik</a>
+      <!-- Or use this if you want to go back to previous page: -->
+      <!-- <a href="javascript:history.back()" class="back-btn">🔙 Bumalik</a> -->
+    </div>
+  </div>
+
+</body>
+</html>

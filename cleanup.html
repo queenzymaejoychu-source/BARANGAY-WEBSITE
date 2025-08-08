@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean-Up Reports</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .report-card {
+      background: #fff;
+      border-left: 5px solid #27ae60;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .report-card h3 {
+      margin-top: 0;
+      color: #2980b9;
+    }
+
+    .report-card p {
+      margin: 5px 0;
+    }
+
+    progress {
+      width: 100%;
+      height: 20px;
+      border-radius: 10px;
+    }
+
+    .view-link {
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .view-link a {
+      text-decoration: none;
+      color: #2980b9;
+      font-weight: bold;
+    }
+
+    .view-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Back Button Style */
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #2980b9;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #1f6393;
+    }
+
+    .back-container {
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🧹 Clean-Up Drive Reports</h2>
+
+  <div class="report-card">
+    <h3>📍 Purok 1 - Street Cleaning</h3>
+    <p><strong>Assigned Team:</strong> Brgy. Tanod A</p>
+    <p><strong>Progress:</strong></p>
+    <progress value="70" max="100"></progress>
+    <div class="view-link">
+      <a href="streetcleaning.html" target="_blank">🔗 Tingnan ang Detalye</a>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <h3>📍 Purok 2 - Coastal Clean-Up</h3>
+    <p><strong>Assigned Team:</strong> Youth Volunteers</p>
+    <p><strong>Progress:</strong></p>
+    <progress value="40" max="100"></progress>
+    <div class="view-link">
+      <a href="coastalclean.html" target="_blank">🔗 Tingnan ang Detalye</a>
+    </div>
+  </div>
+
+  <!-- Pwede mong dagdagan para sa Purok 3 to Purok 6 -->
+
+  <div class="back-container">
+    <a href="reports.html" class="back-btn">🔙 Bumalik sa Home</a>
+  </div>
+
+</body>
+</html>

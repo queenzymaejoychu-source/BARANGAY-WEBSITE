@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Logout / Sign Out</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .logout-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .logout-container h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .logout-button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .logout-button i {
+      margin-right: 8px;
+    }
+
+    .logout-button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logout-container">
+    <h2>Gusto mo bang mag Sign Out?</h2>
+    <button class="logout-button" onclick="signOut()">
+      <i class="fas fa-sign-out-alt"></i> Logout / Sign Out
+    </button>
+  </div>
+
+  <script>
+    function signOut() {
+      const confirmLogout = confirm("Sigurado ka bang gusto mong mag-log out?");
+      if (confirmLogout) {
+        // Palitan ito ng path kung saan mo gusto i-redirect after logout
+        window.location.href = "login.html"; 
+      }
+    }
+  </script>
+
+</body>
+</html>

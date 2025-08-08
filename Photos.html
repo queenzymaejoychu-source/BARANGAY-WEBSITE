@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery - Barangay Malinis</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ecf0f1, #bdc3c7);
+      color: #2c3e50;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 36px;
+    }
+
+    .album {
+      margin-bottom: 30px;
+    }
+
+    .album-title {
+      font-size: 20px;
+      padding: 12px 16px;
+      background-color: #2980b9;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .album-title i {
+      margin-right: 8px;
+    }
+
+    .gallery {
+      display: none; /* Hidden by default */
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal */
+    #modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modalImg {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 32px;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <h1><i class="fas fa-image"></i> Gallery</h1>
+
+  <!-- ALBUMS -->
+
+  <div class="album">
+    <div class="album-title" onclick="toggleGallery('cleanUp')">
+      <span><i class="fas fa-broom"></i> Clean-Up Drives</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div id="cleanUp" class="gallery">
+      <img src="clean1.jpg" onclick="openModal(this.src)">
+      <img src="clean2.jpg" onclick="openModal(this.src)">
+      <img src="clean3.jpg" onclick="openModal(this.src)">
+      <img src="clean4.jpg" onclick="openModal(this.src)">
+      <img src="clean5.jpg" onclick="openModal(this.src)">
+      <img src="clean6.jpg" onclick="openModal(this.src)">
+      <img src="clean7.jpg" onclick="openModal(this.src)">
+      <img src="clean8.jpg" onclick="openModal(this.src)">
+      <img src="clean9.jpg" onclick="openModal(this.src)">
+      <img src="clean10.jpg" onclick="openModal(this.src)">
+    </div>
+  </div>
+
+  <div class="album">
+    <div class="album-title" onclick="toggleGallery('communityEvents')">
+      <span><i class="fas fa-users"></i> Community Events</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div id="communityEvents" class="gallery">
+      <img src="event1.jpg" onclick="openModal(this.src)">
+      <img src="event2.jpg" onclick="openModal(this.src)">
+      <img src="event3.jpg" onclick="openModal(this.src)">
+      <img src="event4.jpg" onclick="openModal(this.src)">
+      <img src="event5.jpg" onclick="openModal(this.src)">
+    </div>
+  </div>
+
+  <div class="album">
+    <div class="album-title" onclick="toggleGallery('feedingProgram')">
+      <span><i class="fas fa-utensils"></i> Feeding Program</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div id="feedingProgram" class="gallery">
+      <img src="feeding1.jpg" onclick="openModal(this.src)">
+      <img src="feeding2.jpg" onclick="openModal(this.src)">
+      <img src="feeding3.jpg" onclick="openModal(this.src)">
+      <img src="feeding4.jpg" onclick="openModal(this.src)">
+      <img src="feeding5.jpg" onclick="openModal(this.src)">
+      <img src="feeding6.jpg" onclick="openModal(this.src)">
+    </div>
+  </div>
+
+  <div class="album">
+    <div class="album-title" onclick="toggleGallery('meetingEvents')">
+      <span><i class="fas fa-handshake"></i> Meeting Events</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div id="meetingEvents" class="gallery">
+      <img src="meeting1.jpg" onclick="openModal(this.src)">
+      <img src="meeting2.jpg" onclick="openModal(this.src)">
+      <img src="meeting3.jpg" onclick="openModal(this.src)">
+      <img src="meeting4.jpg" onclick="openModal(this.src)">
+      <img src="meeting5.jpg" onclick="openModal(this.src)">
+      <img src="meeting6.jpg" onclick="openModal(this.src)">
+      <img src="meeting8.jpg" onclick="openModal(this.src)">
+      <img src="meeting9.jpg" onclick="openModal(this.src)">
+      <img src="meeting10.jpg" onclick="openModal(this.src)">
+    </div>
+  </div>
+
+  <!-- MODAL VIEWER -->
+  <div id="modal" onclick="closeModal(event)">
+    <span class="close-btn" onclick="closeModal(event)">&times;</span>
+    <img id="modalImg" src="">
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function openModal(src) {
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = src;
+      modal.style.display = "flex";
+    }
+
+    function closeModal(event) {
+      if (event.target.id === "modal" || event.target.classList.contains("close-btn")) {
+        document.getElementById("modal").style.display = "none";
+        document.getElementById("modalImg").src = "";
+      }
+    }
+
+    function toggleGallery(id) {
+      const gallery = document.getElementById(id);
+      gallery.style.display = (gallery.style.display === "flex") ? "none" : "flex";
+    }
+  </script>
+
+</body>
+</html>

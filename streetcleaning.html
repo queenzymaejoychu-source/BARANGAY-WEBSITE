@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Street Cleaning - Purok 1</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .report-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2c3e50;
+      font-size: 26px;
+      margin-bottom: 25px;
+      text-align: center;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #1abc9c;
+      margin: 10px auto 0;
+      border-radius: 3px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      padding: 15px 20px;
+      background: #ecf0f1;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ul li strong {
+      color: #34495e;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    ul li::before {
+      content: "📝";
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .status {
+      background: #f39c12;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      font-size: 14px;
+      text-align: center;
+      color: #7f8c8d;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-container">
+    <h2>📍 Purok 1 - Street Cleaning</h2>
+    <ul>
+      <li>
+        <strong>Petsa ng Aktibidad:</strong>
+        Hulyo 18, 2025
+      </li>
+      <li>
+        <strong>Oras:</strong>
+        6:00 AM - 10:00 AM
+      </li>
+      <li>
+        <strong>Lokasyon:</strong>
+        Buong Purok 1 Main Road
+      </li>
+      <li>
+        <strong>Mga Partisipante:</strong>
+        Barangay Tanod, SK Members, Volunteers
+      </li>
+      <li>
+        <strong>Ginamit na Kagamitan:</strong>
+        Walis Tingting, Dustpan, Garbage Sacks
+      </li>
+      <li>
+        <strong>Status:</strong>
+        <span class="status">✔ 70% Complete</span>
+      </li>
+      <li>
+        <strong>Mga Napansin na Isyu:</strong>
+        Kakulangan ng garbage bins sa gilid ng daan
+      </li>
+    </ul>
+    <div class="footer-note">
+      📌 Isinagawa bilang bahagi ng Barangay Clean-Up Program 2025
+    </div>
+  </div>
+
+</body>
+</html>

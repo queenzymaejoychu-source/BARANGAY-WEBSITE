@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barangay Officer's Form</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <style>
+    /* styles same as before, kept for layout and aesthetics */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #2980b9;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1c5980;
+    }
+
+    .back {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .back a {
+      background: #ccc;
+      color: #333;
+      padding: 6px 12px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    hr {
+      margin: 30px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="back">
+      <a href="list.html">← Back to List</a>
+    </div>
+    <h2>Barangay Officer Form</h2>
+    <form id="officerForm">
+      <label>Full Name:</label>
+      <input type="text" id="fullname" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" required>
+
+      <label>Sex:</label>
+      <select id="sex" required>
+        <option value="">-- Select Sex --</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <label>Position:</label>
+      <input type="text" id="position" required>
+
+      <label>Contact Number:</label>
+      <input type="tel" id="contact" pattern="[0-9]{11}" required placeholder="e.g. 09123456789">
+
+      <label>Facebook URL:</label>
+      <input type="url" id="facebook" required placeholder="https://facebook.com/yourprofile">
+
+      <label>Upload Picture:</label>
+      <input type="file" id="picture" accept="image/*">
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+
+    <label>OR Upload Excel File (.xlsx):</label>
+    <input type="file" id="excelFile" accept=".xlsx, .xls">
+    <button type="button" onclick="uploadExcel()">Import from Excel</button>
+  </div>
+
+  <script>
+    document.getElementById('officerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const officer = {
+        fullname: document.getElementById('fullname').value,
+        age: document.getElementById('age').value,
+        sex: document.getElementById('sex').value,
+        position: document.getElementById('position').value,
+        contact: document.getElementById('contact').value,
+        facebook: document.getElementById('facebook').value,
+        picture: ""
+      };
+
+      const file = document.getElementById('picture').files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          officer.picture = e.target.result;
+          saveOfficer(officer);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        saveOfficer(officer);
+      }
+    });
+
+    function saveOfficer(officer) {
+      const officers = JSON.parse(localStorage.getItem('officers')) || [];
+      officers.push(officer);
+      localStorage.setItem('officers', JSON.stringify(officers));
+      window.location.href = 'list.html';
+    }
+
+    function uploadExcel() {
+      const file = document.getElementById('excelFile').files[0];
+      if (!file) return alert("Please select an Excel file.");
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet);
+
+        const officers = JSON.parse(localStorage.getItem('officers')) || [];
+        json.forEach(entry => {
+          officers.push({
+            fullname: entry["Full Name"] || '',
+            age: entry["Age"] || '',
+            sex: entry["Sex"] || '',
+            position: entry["Position"] || '',
+            contact: entry["Contact"] || '',
+            facebook: entry["Facebook"] || '',
+            picture: ""
+          });
+        });
+
+        localStorage.setItem('officers', JSON.stringify(officers));
+        alert("Excel data imported successfully!");
+        window.location.href = 'list.html';
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+  </script>
+</body>
+</html>

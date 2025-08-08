@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report a Problem</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .report-form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #2980b9;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1c5980;
+    }
+
+    .view-reports {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .view-reports a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    .view-reports a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-form-container">
+    <h2>📝 Report a Problem</h2>
+    <form action="submit report.html" method="post">
+      <input type="text" name="description" placeholder="Enter a description of the problem" required>
+
+      <select name="category" required>
+        <option value="">-- Select Type of Problem --</option>
+        <option value="name">Name:</option>
+        <option value="age">Age:</option>
+        <option value="sex">Sex:</option>
+        <option value="status">Status:</option>
+        <option value="position">Position:</option>
+
+      </select>
+
+      <button type="save">📤 Save</button>
+    </form>
+
+    <div class=" Add-Baranggay-Officers">
+      🔍 <a href="tignanangmgaulat.html" target="rightFrame">Add-Baranggay-Officers</a>
+    </div>
+  </div>
+
+</body>
+</html>

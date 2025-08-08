@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barangay Event Calendar</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+      color: #2c3e50;
+    }
+
+    .calendar-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .calendar-header h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #34495e;
+    }
+
+    .calendar-link {
+      font-size: 14px;
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    .calendar-link:hover {
+      text-decoration: underline;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      height: 600px;
+      border-radius: 10px;
+    }
+
+    .fallback {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <h2>📅 Barangay Event Calendar</h2>
+      <a class="calendar-link" href="https://calendar.google.com/calendar/embed?src=your_calendar_id" target="_blank">Open Full Calendar</a>
+    </div>
+
+    <iframe 
+      src="https://calendar.google.com/calendar/embed?src=your_calendar_id&ctz=Asia/Manila"
+      loading="lazy">
+    </iframe>
+
+    <p class="fallback">If the calendar does not load, you can access it directly via 
+      <a href="https://calendar.google.com/calendar/embed?src=your_calendar_id" target="_blank">this link</a>.
+    </p>
+  </div>
+
+</body>
+</html>

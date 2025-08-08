@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barangay Reports</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f4f6f7;
+      padding: 30px;
+      color: #2c3e50;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2980b9;
+      margin-bottom: 40px;
+    }
+
+    .report-list {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .report-item {
+      background: #ffffff;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-left: 6px solid #3498db;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .report-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .report-item a {
+      text-decoration: none;
+      color: #2c3e50;
+      display: block;
+    }
+
+    .report-item a:hover {
+      color: #2980b9;
+    }
+
+    .report-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .report-item p {
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+
+    .back-button {
+      display: block;
+      width: 180px;
+      margin: 40px auto 0;
+      padding: 12px 20px;
+      background-color: #2980b9;
+      color: white;
+      text-align: center;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button i {
+      margin-right: 8px;
+    }
+
+    .back-button:hover {
+      background-color: #1c5980;
+    }
+  </style>
+</head>
+<body>
+
+  <h1><i class="fas fa-file-alt"></i> Barangay Reports</h1>
+
+  <div class="report-list">
+    <div class="report-item">
+      <a href="cleanup.html" target="_blank">
+        <h3><i class="fas fa-calendar-alt"></i> January 2025 Clean-Up Report</h3>
+        <p>Summary of cleanliness activities, collected garbage, and resident participation.</p>
+      </a>
+    </div>
+
+    <div class="report-item">
+      <a href="incidentreports.html" target="_blank">
+        <h3><i class="fas fa-exclamation-circle"></i> Q1 2025 Incident Reports</h3>
+        <p>Incidents of improper waste disposal and barangay actions taken.</p>
+      </a>
+    </div>
+
+    <div class="report-item">
+      <a href="budgetallocation.html" target="_blank">
+        <h3><i class="fas fa-coins"></i> Barangay Budget Allocation - 2025</h3>
+        <p>How the funds were used for cleanliness and order in the barangay.</p>
+      </a>
+    </div>
+
+    <div class="report-item">
+      <a href="communityengagement.html" target="_blank">
+        <h3><i class="fas fa-users"></i> Community Engagement Summary</h3>
+        <p>Resident participation in projects such as tree planting and information drives.</p>
+      </a>
+    </div>
+  </div>
+
+  
+</body>
+</html>

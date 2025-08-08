@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Out Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #ecf0f1;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .signout-container {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px;
+    }
+
+    .signout-button {
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .signout-button i {
+      margin-right: 8px;
+    }
+
+    .signout-button:hover {
+      background-color: #d35400;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signout-container">
+    <button class="signout-button" onclick="signOut()">
+      <i class="fas fa-door-open"></i> Sign Out
+    </button>
+  </div>
+
+  <script>
+    function signOut() {
+      const confirmSignOut = confirm("Nais mo bang mag-sign out?");
+      if (confirmSignOut) {
+        alert("Ikaw ay matagumpay na naka-sign out.");
+
+        // Subukang i-load ang login.html, fallback to index.html kung wala
+        fetch("login.html", { method: "HEAD" })
+          .then(response => {
+            if (response.ok) {
+              window.location.href = "login.html";
+            } else {
+              window.location.href = "logout.html"; // fallback
+            }
+          })
+          .catch(() => {
+            window.location.href = "logout.html"; // fallback kung may error
+          });
+      }
+    }
+  </script>
+
+</body>
+</html>

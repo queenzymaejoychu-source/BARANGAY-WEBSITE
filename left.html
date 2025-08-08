@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Barangay Malinis - Sidebar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #2c3e50, #34495e);
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      color: white;
+      height: 100vh;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #f1c40f;
+      margin-bottom: 10px;
+      box-shadow: 0 0 10px #f1c40f;
+    }
+
+    .profile h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #f1c40f;
+    }
+
+    .nav-container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      color: #ecf0f1;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 15px;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      transition: 0.3s ease;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    a i {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    a:hover {
+      background-color: rgba(241, 196, 15, 0.2);
+      color: #f1c40f;
+      transform: translateX(6px);
+    }
+
+    .sub-links {
+      display: none;
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .signout-button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    .signout-button i {
+      margin-right: 8px;
+    }
+
+    .signout-button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-container">
+    <h2>📋 Navigation</h2>
+    <ul>
+      <li>
+        <a onclick="toggleMenu()"><i class="fas fa-home"></i> Home</a>
+        <ul class="sub-links" id="submenu">
+          <li><a href="aboutbaranggay.html" target="rightFrame"><i class="fas fa-users"></i>About Barangay</a></li>
+          <li><a href="List.html" target="rightFrame"><i class="fas fa-users"></i> Baranggay Officers</a></li>
+          <li><a href="Photos.html" target="rightFrame"><i class="fas fa-images"></i> Gallery</a></li>
+          <li><a href="contact.html" target="rightFrame"><i class="fas fa-address-book"></i> Contact</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <button class="signout-button" onclick="signOut()">
+      <i class="fas fa-sign-out-alt"></i> Logout / Sign Out
+    </button>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      var submenu = document.getElementById("submenu");
+      submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+    }
+
+    function signOut() {
+      const confirmLogout = confirm("Nais mo bang mag-sign out?");
+      if (confirmLogout) {
+        window.top.location.href = "login.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

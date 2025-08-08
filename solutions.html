@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean-Up Progress</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #2c3e50, #34495e);
+      color: white;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .purok-progress {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .purok-progress p {
+      margin: 5px 0;
+    }
+
+    progress {
+      width: 100%;
+      height: 20px;
+      border-radius: 10px;
+    }
+
+    .venn-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: rgba(241, 196, 15, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 0 12px rgba(0,0,0,0.2);
+      margin: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .circle:hover {
+      background-color: rgba(241, 196, 15, 0.6);
+      cursor: pointer;
+      transform: scale(1.05);
+      transition: 0.3s ease;
+    }
+
+    .team {
+      font-size: 14px;
+      margin-top: 5px;
+      color: #ecf0f1;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h2><i class="fas fa-broom"></i> Clean-Up Progress Report</h2>
+
+  <!-- Progress bar for each Purok -->
+  <div class="purok-progress">
+    <p><strong>Purok 1</strong></p>
+    <progress value="70" max="100"></progress>
+    <p class="team">Assigned: Brgy. Tanod Team A</p>
+  </div>
+
+  <div class="purok-progress">
+    <p><strong>Purok 2</strong></p>
+    <progress value="50" max="100"></progress>
+    <p class="team">Assigned: Youth Volunteers</p>
+  </div>
+
+  <div class="purok-progress">
+    <p><strong>Purok 3</strong></p>
+    <progress value="90" max="100"></progress>
+    <p class="team">Assigned: Team B</p>
+  </div>
+
+  <div class="purok-progress">
+    <p><strong>Purok 4</strong></p>
+    <progress value="40" max="100"></progress>
+    <p class="team">Assigned: Barangay Health Workers</p>
+  </div>
+
+  <div class="purok-progress">
+    <p><strong>Purok 5</strong></p>
+    <progress value="65" max="100"></progress>
+    <p class="team">Assigned: SK Officials</p>
+  </div>
+
+  <div class="purok-progress">
+    <p><strong>Purok 6</strong></p>
+    <progress value="80" max="100"></progress>
+    <p class="team">Assigned: Team C</p>
+  </div>
+
+  <!-- Venn-style representation of overlapping efforts -->
+  <div class="venn-container">
+    <div class="circle">Purok 1</div>
+    <div class="circle">Purok 2</div>
+    <div class="circle">Purok 3</div>
+    <div class="circle">Purok 4</div>
+    <div class="circle">Purok 5</div>
+    <div class="circle">Purok 6</div>
+  </div>
+
+</body>
+</html>

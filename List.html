@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barangay Officer List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      padding: 30px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .form-button {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .form-button a {
+      background-color: #2980b9;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .form-button a:hover {
+      background-color: #1c5980;
+    }
+
+    .search-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .search-container input {
+      padding: 8px;
+      width: 300px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #2980b9;
+      color: white;
+    }
+
+    td img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    a.link {
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    a.link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Barangay Officer List</h2>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search officer by name, position, or sex...">
+  </div>
+
+  <div class="form-button">
+    <a href="Barangay Form.html">+ Add Officer</a>
+  </div>
+
+  <table id="officerTable">
+    <thead>
+      <tr>
+        <th>Picture</th>
+        <th>Full Name</th>
+        <th>Age</th>
+        <th>Sex</th>
+        <th>Position</th>
+        <th>Contact</th>
+        <th>Facebook</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- JavaScript will populate this -->
+    </tbody>
+  </table>
+
+<script>
+  let officers = JSON.parse(localStorage.getItem('officers')) || [];
+
+  const renderTable = (filterText = '') => {
+    const tbody = document.querySelector('#officerTable tbody');
+    tbody.innerHTML = '';
+
+    const filtered = officers.filter(officer => {
+      const search = filterText.toLowerCase();
+      return (
+        officer.fullname.toLowerCase().includes(search) ||
+        officer.position.toLowerCase().includes(search) ||
+        officer.sex.toLowerCase().includes(search)
+      );
+    });
+
+    if (filtered.length === 0) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 8;
+      cell.textContent = "No matching officer data found.";
+      row.appendChild(cell);
+      tbody.appendChild(row);
+      return;
+    }
+
+    filtered.forEach((officer, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>
+          <img src="${officer.picture || 'https://via.placeholder.com/60'}" alt="Photo">
+          <input type="file" accept="image/*" style="display:none;">
+        </td>
+        <td><span>${officer.fullname}</span><input type="text" style="display:none;" value="${officer.fullname}"></td>
+        <td><span>${officer.age}</span><input type="number" style="display:none;" value="${officer.age}"></td>
+        <td><span>${officer.sex}</span>
+            <select style="display:none;">
+              <option ${officer.sex === 'Male' ? 'selected' : ''}>Male</option>
+              <option ${officer.sex === 'Female' ? 'selected' : ''}>Female</option>
+            </select>
+        </td>
+        <td><span>${officer.position}</span><input type="text" style="display:none;" value="${officer.position}"></td>
+        <td><span>${officer.contact}</span><input type="text" style="display:none;" value="${officer.contact}"></td>
+        <td>
+          <a class="link" href="${officer.facebook}" target="_blank">View Profile</a>
+          <input type="text" style="display:none;" value="${officer.facebook}">
+        </td>
+        <td class="action-buttons">
+          <button class="edit" onclick="toggleEditMode(this, ${index})">Edit</button>
+          <button style="display:none;" onclick="saveOfficer(this, ${index})">Save</button>
+          <button style="display:none;" onclick="cancelEdit(this)">Cancel</button>
+          <button onclick="deleteOfficer(${index})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  };
+
+  const toggleEditMode = (btn, index) => {
+    const row = btn.closest('tr');
+    row.querySelectorAll('span').forEach(span => span.style.display = 'none');
+    row.querySelectorAll('input, select').forEach(input => input.style.display = 'inline-block');
+    row.querySelector('.edit').style.display = 'none';
+    row.querySelector('[onclick^="saveOfficer"]').style.display = 'inline-block';
+    row.querySelector('[onclick^="cancelEdit"]').style.display = 'inline-block';
+  };
+
+  const cancelEdit = (btn) => {
+    renderTable(document.getElementById('searchInput').value);
+  };
+
+  const saveOfficer = (btn, index) => {
+    const row = btn.closest('tr');
+    const inputs = row.querySelectorAll('input, select');
+    const fileInput = inputs[0];
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        officers[index].picture = reader.result;
+        saveAndRender(row, inputs, index);
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      saveAndRender(row, inputs, index);
+    }
+  };
+
+  const saveAndRender = (row, inputs, index) => {
+    officers[index].fullname = inputs[1].value;
+    officers[index].age = inputs[2].value;
+    officers[index].sex = inputs[3].value;
+    officers[index].position = inputs[4].value;
+    officers[index].contact = inputs[5].value;
+    officers[index].facebook = inputs[6].value;
+
+    localStorage.setItem('officers', JSON.stringify(officers));
+    renderTable(document.getElementById('searchInput').value);
+  };
+
+  const deleteOfficer = (index) => {
+    if (confirm("Are you sure you want to delete this officer?")) {
+      officers.splice(index, 1);
+      localStorage.setItem('officers', JSON.stringify(officers));
+      renderTable(document.getElementById('searchInput').value);
+    }
+  };
+
+  // Live search listener
+  document.getElementById('searchInput').addEventListener('input', function() {
+    renderTable(this.value);
+  });
+
+  renderTable();
+</script>
+
+</body>
+</html>
